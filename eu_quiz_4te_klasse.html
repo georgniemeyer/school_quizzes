@@ -1,0 +1,1226 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EU-Experten-Akademie | 4. Klasse Sachunterricht</title>
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Canvas Confetti -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+    }
+    .font-kid {
+      font-family: 'Fredoka', cursive, sans-serif;
+    }
+    @keyframes bounce-subtle {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .animate-bounce-subtle {
+      animation: bounce-subtle 2.5s infinite ease-in-out;
+    }
+    /* Scrollbars */
+    ::-webkit-scrollbar {
+      width: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+      border-radius: 6px;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #94a3b8;
+      border-radius: 6px;
+    }
+  </style>
+</head>
+<body class="bg-gradient-to-br from-slate-100 via-sky-50 to-blue-100 min-h-screen text-slate-800 flex flex-col justify-between selection:bg-amber-300">
+
+  <!-- TOP APP HEADER -->
+  <header class="bg-white/95 backdrop-blur-md border-b-2 border-blue-200 sticky top-0 z-40 shadow-xs">
+    <div class="max-w-5xl mx-auto px-4 py-2.5 sm:py-3 flex items-center justify-between">
+      <!-- Title / Brand -->
+      <div class="flex items-center gap-3 cursor-pointer" onclick="goToStart()">
+        <div class="w-10 h-10 sm:w-11 sm:h-11 bg-blue-700 rounded-2xl flex items-center justify-center text-amber-300 shadow-md">
+          <i data-lucide="shield-check" class="w-5 h-5 sm:w-6 sm:h-6"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <span class="text-[10px] sm:text-[11px] uppercase font-extrabold tracking-wider text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full inline-block">Sachunterricht 4. Klasse</span>
+            <span id="currentModeBadge" class="text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-emerald-800 bg-emerald-100 px-2 py-0.5 rounded-full hidden sm:inline-block">Multiple Choice</span>
+          </div>
+          <h1 class="text-base sm:text-xl font-kid font-bold text-slate-900 leading-tight">EU-Experten-Akademie</h1>
+        </div>
+      </div>
+
+      <!-- Header Tools -->
+      <div class="flex items-center gap-2 sm:gap-3">
+        <!-- Sound Toggle -->
+        <button id="soundBtn" onclick="toggleAudio()" title="Ton an/aus" class="p-2 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 transition-colors flex items-center gap-1.5 text-xs font-semibold">
+          <i id="soundIcon" data-lucide="volume-2" class="w-4 h-4"></i>
+          <span class="hidden md:inline" id="soundLabel">Ton an</span>
+        </button>
+
+        <!-- Lexicon Button -->
+        <button onclick="toggleLexicon(true)" class="px-2.5 sm:px-3 py-2 rounded-xl bg-amber-100 hover:bg-amber-200 text-amber-950 transition-colors flex items-center gap-1.5 text-xs font-bold border border-amber-300 shadow-xs">
+          <i data-lucide="book-open" class="w-4 h-4 text-amber-800"></i>
+          <span class="hidden sm:inline">Fachlexikon</span>
+          <span class="sm:hidden">Lexikon</span>
+        </button>
+
+        <!-- Star Score Counter -->
+        <div class="bg-amber-400 text-amber-950 font-kid font-bold px-2.5 sm:px-3 py-1.5 rounded-xl flex items-center gap-1.5 shadow-xs border-2 border-amber-500/30">
+          <i data-lucide="star" class="w-4 h-4 fill-amber-950"></i>
+          <span id="headerStars">0</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN APP CONTAINER -->
+  <main class="max-w-4xl w-full mx-auto p-4 sm:p-6 flex-1 flex flex-col justify-center">
+
+    <!-- SCREEN 1: WELCOME & MODE SELECTOR -->
+    <section id="screenStart" class="bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-blue-100 text-center relative overflow-hidden">
+      <div class="inline-flex items-center gap-2 bg-blue-700 text-amber-300 py-1.5 px-4 rounded-full mb-5 text-xs sm:text-sm font-bold shadow-xs">
+        <i data-lucide="award" class="w-4 h-4"></i>
+        <span>Anspruchsvolles Europa-Quiz für Sachunterricht-Profis</span>
+      </div>
+
+      <div class="max-w-2xl mx-auto">
+        <div class="w-16 h-16 sm:w-20 sm:h-20 mx-auto mb-3 bg-gradient-to-tr from-blue-700 to-indigo-600 rounded-3xl shadow-lg flex items-center justify-center text-amber-300 animate-bounce-subtle">
+          <span class="text-3xl sm:text-4xl">🇪🇺</span>
+        </div>
+
+        <h2 class="text-2xl sm:text-4xl font-kid font-bold text-slate-900 mb-2.5 leading-tight">
+          Europa & die EU: <span class="text-blue-700">Werde Junior-Experte</span>!
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm mb-6 leading-relaxed">
+          Stelle dein Wissen unter Beweis: Schuman-Plan, Montanunion (EGKS), EWG, alle fünf EU-Organe, die 4 Freiheiten des Binnenmarkts und die Hilfen in Krisenzeiten.
+        </p>
+
+        <!-- MODE SELECTION CARDS -->
+        <div class="text-left mb-6">
+          <label class="block text-xs font-bold text-slate-700 uppercase tracking-wider mb-2.5 flex items-center gap-1.5">
+            <i data-lucide="layers" class="w-4 h-4 text-blue-600"></i>
+            Wähle deine Quiz-Herausforderung:
+          </label>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            
+            <!-- Option 1: Multiple Choice (Randomized & Tricky) -->
+            <label onclick="setQuizMode('mc')" class="cursor-pointer border-2 p-4 rounded-2xl transition-all flex items-start gap-3.5 bg-blue-50/60 border-blue-500 shadow-xs relative" id="modeCard_mc">
+              <input type="radio" name="quizMode" value="mc" checked class="mt-1 accent-blue-600 w-4 h-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="font-kid font-bold text-slate-900 text-sm sm:text-base">1. Multiple Choice (Profi)</span>
+                  <span class="text-[10px] bg-blue-200 text-blue-900 px-1.5 py-0.5 rounded font-bold">Klassiker</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-snug">
+                  4 sorgfältig durchmischte Antwortmöglichkeiten, die sehr nah beieinander liegen. Genaues Lesen ist gefragt!
+                </p>
+              </div>
+            </label>
+
+            <!-- Option 2: Freitext Challenge -->
+            <label onclick="setQuizMode('free')" class="cursor-pointer border-2 p-4 rounded-2xl transition-all flex items-start gap-3.5 bg-white border-slate-200 hover:border-purple-400 hover:bg-purple-50/30 shadow-xs relative" id="modeCard_free">
+              <input type="radio" name="quizMode" value="free" class="mt-1 accent-purple-600 w-4 h-4">
+              <div class="flex-1">
+                <div class="flex items-center gap-2 mb-1">
+                  <span class="font-kid font-bold text-slate-900 text-sm sm:text-base">2. Freitext-Challenge</span>
+                  <span class="text-[10px] bg-purple-100 text-purple-900 px-1.5 py-0.5 rounded font-bold">Tipp-Modus</span>
+                </div>
+                <p class="text-xs text-slate-600 leading-snug">
+                  Keine Vorgaben! Du tippst Fachbegriffe, Jahreszahlen und Organe selbst ein. Mit toleranter Rechtschreib-Prüfung.
+                </p>
+              </div>
+            </label>
+
+          </div>
+        </div>
+
+        <!-- Name Input -->
+        <div class="bg-slate-50 p-4 rounded-2xl border-2 border-slate-200 max-w-md mx-auto mb-6 text-left">
+          <label for="playerName" class="block text-xs font-bold text-slate-800 uppercase tracking-wider mb-1 flex items-center gap-1.5">
+            <i data-lucide="user-check" class="w-4 h-4 text-blue-600"></i>
+            Name für deine Urkunde:
+          </label>
+          <input type="text" id="playerName" placeholder="z. B. Jonas, Lea oder Team 4b" 
+            class="w-full bg-white border-2 border-slate-300 rounded-xl px-4 py-2 font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-blue-600 shadow-inner text-sm sm:text-base">
+        </div>
+
+        <!-- Start Button -->
+        <button onclick="startQuiz()" class="w-full sm:w-auto px-8 py-3.5 bg-blue-700 hover:bg-blue-800 text-white rounded-2xl font-kid font-bold text-base sm:text-lg shadow-lg shadow-blue-700/25 transform hover:-translate-y-0.5 active:translate-y-0 transition-all flex items-center justify-center gap-3 mx-auto">
+          <span>Rallye starten (18 Fragen)</span>
+          <i data-lucide="arrow-right" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </section>
+
+    <!-- SCREEN 2: ACTIVE QUESTION VIEW -->
+    <section id="screenQuiz" class="hidden flex-col gap-4">
+      
+      <!-- Top Question Navigation Bar -->
+      <div class="bg-white rounded-2xl p-4 shadow-sm border border-slate-200 flex flex-col gap-2">
+        <div class="flex items-center justify-between text-xs sm:text-sm font-bold text-slate-600">
+          <div class="flex items-center gap-2">
+            <span id="badgeCategory" class="bg-blue-100 text-blue-800 px-2.5 py-0.5 rounded-full text-xs font-bold uppercase tracking-wider">Thema</span>
+            <span class="text-slate-300">|</span>
+            <span id="questionStepText">Frage 1 von 18</span>
+          </div>
+          <div class="flex items-center gap-1.5 text-amber-700 font-kid">
+            <i data-lucide="star" class="w-4 h-4 fill-amber-400"></i>
+            <span id="currentScoreDisplay">0 Richtige</span>
+          </div>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden p-0.5 border border-slate-200">
+          <div id="progressBar" class="bg-gradient-to-r from-blue-600 to-indigo-600 h-full rounded-full transition-all duration-300 ease-out" style="width: 5%;"></div>
+        </div>
+      </div>
+
+      <!-- Question Card -->
+      <div class="bg-white rounded-3xl p-5 sm:p-8 shadow-xl border-2 border-slate-100 relative">
+        
+        <!-- Header of question -->
+        <div class="flex items-start gap-3.5 sm:gap-4 mb-5">
+          <div id="qIconContainer" class="w-12 h-12 shrink-0 bg-blue-50 text-blue-700 rounded-2xl flex items-center justify-center text-2xl border border-blue-100">
+            🏛️
+          </div>
+          <div class="flex-1">
+            <span id="qHelperLabel" class="text-[10px] sm:text-[11px] font-bold text-blue-700 uppercase tracking-widest block mb-0.5">Sachunterricht • Frage</span>
+            <h3 id="questionTitle" class="text-base sm:text-xl font-kid font-bold text-slate-900 leading-snug">
+              Fragetext lädt...
+            </h3>
+            <p id="questionGuidance" class="text-xs text-slate-500 mt-1 italic"></p>
+          </div>
+        </div>
+
+        <!-- MODE A: MULTIPLE CHOICE OPTIONS (Randomized) -->
+        <div id="mcContainer" class="grid grid-cols-1 gap-3 mb-5">
+          <!-- Populated by JS -->
+        </div>
+
+        <!-- MODE B: FREE TEXT INPUT CONTAINER -->
+        <div id="freeTextContainer" class="hidden mb-5">
+          <div class="bg-purple-50/50 p-4 sm:p-5 rounded-2xl border-2 border-purple-200">
+            <label for="freeTextInput" class="block text-xs font-bold text-purple-950 uppercase tracking-wider mb-2 flex items-center gap-2">
+              <i data-lucide="edit-3" class="w-4 h-4 text-purple-700"></i>
+              Deine Antwort (Fachbegriff, Name oder Zahl):
+            </label>
+            <div class="flex flex-col sm:flex-row gap-2.5">
+              <input type="text" id="freeTextInput" placeholder="Tippe hier deine Antwort ein..." 
+                class="flex-1 bg-white border-2 border-purple-300 rounded-xl px-4 py-3 font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-purple-600 shadow-inner text-sm sm:text-base"
+                onkeydown="if(event.key === 'Enter') checkFreeTextAnswer()">
+              <button onclick="checkFreeTextAnswer()" id="submitFreeTextBtn" class="px-6 py-3 bg-purple-700 hover:bg-purple-800 text-white rounded-xl font-kid font-bold text-sm shadow transition-all flex items-center justify-center gap-2">
+                <span>Eingabe prüfen</span>
+                <i data-lucide="send" class="w-4 h-4"></i>
+              </button>
+            </div>
+            <p class="text-[11px] text-purple-700 mt-2">
+              💡 Tipp: Groß-/Kleinschreibung ist egal. Wenn du unsicher bist, nutze den Tipp-Button!
+            </p>
+          </div>
+        </div>
+
+        <!-- Action Bar: Hint Toggle -->
+        <div class="flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button id="hintBtn" onclick="showHint()" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 hover:bg-amber-100 border border-amber-200 transition-colors">
+            <i data-lucide="lightbulb" class="w-4 h-4 text-amber-600"></i>
+            <span>Fachlicher Tipp anzeigen</span>
+          </button>
+        </div>
+
+        <!-- Hint Box -->
+        <div id="hintBox" class="hidden mt-4 p-3.5 bg-amber-50 border border-amber-200 rounded-2xl text-amber-950 text-xs sm:text-sm flex items-start gap-2.5">
+          <i data-lucide="info" class="w-4 h-4 text-amber-700 shrink-0 mt-0.5"></i>
+          <span id="hintText" class="leading-relaxed">Tipp...</span>
+        </div>
+
+        <!-- Feedback Box -->
+        <div id="feedbackBox" class="hidden mt-6 p-4 sm:p-5 rounded-2xl border-2 transition-all">
+          <div class="flex items-start gap-3.5">
+            <div id="feedbackIcon" class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0 text-base font-bold">
+              ✓
+            </div>
+            <div class="flex-1">
+              <h4 id="feedbackTitle" class="font-kid font-bold text-base sm:text-lg mb-1">Rückmeldung</h4>
+              <p id="feedbackText" class="text-xs sm:text-sm leading-relaxed mb-3 text-slate-700">Erklärung...</p>
+              
+              <!-- Teacher / Self-Override for Freitext mode if student used alternative wording -->
+              <div id="freeTextTeacherOverride" class="hidden my-3 p-3 bg-white/80 rounded-xl border border-slate-200 flex items-center justify-between text-xs">
+                <span class="text-slate-600">War deine Antwort trotzdem sinngemäß richtig?</span>
+                <button onclick="overrideFreitextPoint()" class="px-3 py-1.5 bg-slate-100 hover:bg-emerald-100 text-slate-700 hover:text-emerald-800 rounded-lg font-bold border border-slate-300 transition-colors flex items-center gap-1">
+                  <i data-lucide="plus-circle" class="w-3.5 h-3.5"></i>
+                  <span>Punkt anerkennen</span>
+                </button>
+              </div>
+
+              <button id="nextBtn" onclick="nextQuestion()" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-kid font-bold text-sm shadow-md transition-all inline-flex items-center gap-2 mt-1">
+                <span>Nächste Frage</span>
+                <i data-lucide="arrow-right" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SCREEN 3: RESULTS & CERTIFICATE -->
+    <section id="screenResult" class="hidden bg-white rounded-3xl p-6 sm:p-10 shadow-xl border-4 border-blue-100 text-center relative overflow-hidden">
+      <div class="max-w-2xl mx-auto">
+        
+        <div class="w-16 h-16 mx-auto mb-3 bg-amber-100 border-2 border-amber-300 rounded-2xl flex items-center justify-center text-3xl shadow-xs">
+          🏆
+        </div>
+
+        <span class="text-xs font-bold uppercase tracking-wider bg-emerald-100 text-emerald-800 px-3 py-1 rounded-full inline-block mb-2.5">Abschluss-Auswertung</span>
+        <h2 class="text-2xl sm:text-3xl font-kid font-bold text-slate-900 mb-1.5">
+          Ausgezeichnet, <span id="resPlayerName" class="text-blue-700">Experte</span>!
+        </h2>
+        <p class="text-slate-600 text-xs sm:text-sm mb-5">
+          Du hast das anspruchsvolle Quiz zu den Institutionen, Verträgen und Zielen der Europäischen Union abgeschlossen.
+        </p>
+
+        <!-- Score Dashboard -->
+        <div class="bg-gradient-to-r from-slate-50 to-blue-50 border-2 border-blue-200 rounded-2xl p-4 sm:p-5 mb-6 max-w-lg mx-auto">
+          <div class="flex items-center justify-around">
+            <div class="text-center">
+              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Richtige Antworten</span>
+              <div class="text-3xl font-kid font-bold text-amber-500 flex items-center justify-center gap-1 mt-0.5">
+                <span id="finalStarCount">0</span>
+                <span class="text-slate-400 text-lg font-normal">/ 18</span>
+              </div>
+            </div>
+            <div class="w-px h-12 bg-blue-200"></div>
+            <div class="text-center">
+              <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider block">Bewertung</span>
+              <span id="rankTitle" class="text-base sm:text-lg font-kid font-bold text-blue-800 mt-0.5 block">EU-Spezialist/in</span>
+            </div>
+          </div>
+          <p id="rankDescription" class="text-xs text-slate-600 mt-3 border-t border-blue-100 pt-2.5 leading-relaxed">
+            Feedback-Text...
+          </p>
+        </div>
+
+        <!-- Printable Certificate -->
+        <div id="certificateContainer" class="bg-amber-50/60 border-4 border-dashed border-amber-300 rounded-3xl p-6 sm:p-8 text-left mb-6 max-w-xl mx-auto shadow-xs relative">
+          <div class="absolute -top-3.5 -right-3.5 w-10 h-10 bg-blue-700 text-amber-300 rounded-full flex items-center justify-center shadow font-bold text-base">
+            🇪🇺
+          </div>
+          <div class="text-center border-b-2 border-amber-200 pb-3 mb-4">
+            <span class="text-[10px] uppercase tracking-widest font-extrabold text-blue-900">Offizielles Sachunterricht-Zertifikat</span>
+            <h3 class="text-xl sm:text-2xl font-kid font-bold text-slate-900 mt-0.5">URKUNDE: EUROPA-EXPERTE</h3>
+            <p class="text-[11px] text-slate-500">Grundschule • 4. Schuljahr • Vertiefte Europa-Kenntnisse</p>
+          </div>
+          
+          <p class="text-center text-xs text-slate-700 mb-1">Dieses Zertifikat wird feierlich verliehen an:</p>
+          <div id="certName" class="text-2xl font-kid font-bold text-blue-800 text-center py-1 underline decoration-amber-400 decoration-wavy">
+            Klasse 4
+          </div>
+          <p class="text-[11px] sm:text-xs text-slate-600 text-center leading-relaxed mt-2">
+            für vertiefte Fachkenntnisse zu den <strong>Gründungsverträgen (EGKS & EWG)</strong>, den <strong>Organen der EU</strong> (Kommission, Parlament, Rat & EuGH), dem <strong>Binnenmarkt</strong>, der <strong>Friedenssicherung</strong> und der <strong>Zusammenarbeit in Krisenzeiten</strong>.
+          </p>
+          
+          <div class="flex items-center justify-between text-[10px] text-slate-500 border-t border-amber-200 pt-3 mt-4">
+            <span>Ausgestellt am: <strong id="certDate">Heute</strong></span>
+            <span>Modus: <strong id="certMode">Multiple Choice</strong></span>
+          </div>
+        </div>
+
+        <!-- Buttons -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+          <button onclick="window.print()" class="px-5 py-2.5 bg-amber-400 hover:bg-amber-500 text-amber-950 rounded-xl font-kid font-bold text-sm shadow transition-all flex items-center gap-2">
+            <i data-lucide="printer" class="w-4 h-4"></i>
+            <span>Urkunde drucken / als PDF</span>
+          </button>
+          <button onclick="restartQuiz()" class="px-5 py-2.5 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-kid font-bold text-sm shadow transition-all flex items-center gap-2">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+            <span>Nochmal spielen / Modus wechseln</span>
+          </button>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- MODAL: DETAILED WISSENS-LEXIKON -->
+  <div id="lexiconModal" class="fixed inset-0 bg-slate-900/60 backdrop-blur-xs z-50 hidden flex items-center justify-center p-3 sm:p-4">
+    <div class="bg-white rounded-3xl max-w-3xl w-full max-h-[88vh] flex flex-col shadow-2xl border-4 border-blue-200 overflow-hidden">
+      <!-- Modal Header -->
+      <div class="bg-blue-700 text-white p-4 sm:p-5 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="p-2 bg-blue-800 rounded-xl">
+            <i data-lucide="book-open" class="w-5 h-5 text-amber-300"></i>
+          </div>
+          <div>
+            <h3 class="text-lg sm:text-xl font-kid font-bold">Das Fachlexikon: Europäische Union</h3>
+            <p class="text-xs text-blue-100">Wichtige Begriffe, Verträge und Organe für die 4. Klasse</p>
+          </div>
+        </div>
+        <button onclick="toggleLexicon(false)" class="w-8 h-8 rounded-xl bg-blue-800 hover:bg-blue-900 flex items-center justify-center text-white transition-colors">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Modal Body (Detailed content) -->
+      <div class="p-5 sm:p-6 overflow-y-auto space-y-4 text-xs sm:text-sm text-slate-700">
+        
+        <!-- EGKS & EWG -->
+        <div class="bg-slate-50 p-4 rounded-2xl border border-slate-200">
+          <h4 class="font-kid font-bold text-blue-900 text-sm sm:text-base mb-1.5 flex items-center gap-2">
+            <span>⛏️</span> 1. Entstehung: EGKS (Montanunion) & EWG
+          </h4>
+          <p class="mb-2 leading-relaxed">
+            Nach dem Zweiten Weltkrieg entstand der Wunsch nach dauerhaftem Frieden:
+          </p>
+          <ul class="space-y-1.5 list-disc list-inside text-slate-700">
+            <li><strong>EGKS (1951, Pariser Vertrag):</strong> „Europäische Gemeinschaft für Kohle und Stahl“ (Montanunion). Durch die gemeinsame Aufsicht über die kriegswichtige Schwerindustrie konnte kein Land mehr unbemerkt Waffen für einen Angriffskrieg produzieren.</li>
+            <li><strong>EWG (1957, Römische Verträge):</strong> „Europäische Wirtschaftsgemeinschaft“. Abbau von Zöllen und Gründung eines gemeinsamen Marktes.</li>
+            <li><strong>Die 6 Gründerstaaten:</strong> Deutschland, Frankreich, Italien, Belgien, die Niederlande und Luxemburg.</li>
+            <li><strong>Vertrag von Maastricht (1992/1993):</strong> Umbenennung in <strong>Europäische Union (EU)</strong>, Ausweitung auf politische Zusammenarbeit und Beschluss des Euros.</li>
+          </ul>
+        </div>
+
+        <!-- Die 5 wichtigsten EU-Organe -->
+        <div class="bg-blue-50/60 p-4 rounded-2xl border border-blue-200">
+          <h4 class="font-kid font-bold text-blue-950 text-sm sm:text-base mb-1.5 flex items-center gap-2">
+            <span>🏛️</span> 2. Die Organe der EU & ihre Aufgaben
+          </h4>
+          <div class="space-y-2">
+            <div>
+              <strong class="text-blue-900 block">1. Europäische Kommission (Brüssel):</strong>
+              Hat das alleinige Recht, EU-Gesetze vorzuschlagen („Gesetzesinitiative“) und wacht über die Einhaltung der Verträge („Hüterin der Verträge“).
+            </div>
+            <div>
+              <strong class="text-blue-900 block">2. Europäisches Parlament (Straßburg / Brüssel):</strong>
+              Direkt von den Bürgerinnen und Bürgern aller 27 Länder gewählt. Beschließt gemeinsam mit dem Rat Gesetze und kontrolliert das EU-Budget.
+            </div>
+            <div>
+              <strong class="text-blue-900 block">3. Rat der Europäischen Union (Ministerrat):</strong>
+              Treffen der jeweiligen 27 nationalen Fachminister (z. B. Umwelt- oder Finanzminister). Beschließt gemeinsam mit dem Parlament Gesetze.
+            </div>
+            <div>
+              <strong class="text-blue-900 block">4. Europäischer Rat:</strong>
+              Treffen der 27 Staats- und Regierungschefs (Bundeskanzler, Präsidenten). Legt die langfristigen politischen Leitlinien fest.
+            </div>
+            <div>
+              <strong class="text-blue-900 block">5. Europäischer Gerichtshof (EuGH in Luxemburg):</strong>
+              Oberstes Gericht der EU. Sorgt dafür, dass EU-Recht in allen 27 Staaten einheitlich ausgelegt und befolgt wird.
+            </div>
+          </div>
+        </div>
+
+        <!-- Ziele: Frieden & Wohlstand -->
+        <div class="bg-emerald-50/60 p-4 rounded-2xl border border-emerald-200">
+          <h4 class="font-kid font-bold text-emerald-950 text-sm sm:text-base mb-1.5 flex items-center gap-2">
+            <span>💶</span> 3. Ziele: Friedenssicherung & Binnenmarkt
+          </h4>
+          <p class="mb-1.5">
+            <strong>Frieden:</strong> Streitfragen werden am Verhandlungstisch nach festen Regeln gelöst, statt mit Waffen. 2012 erhielt die EU dafür den Friedensnobelpreis.
+          </p>
+          <p class="mb-1.5">
+            <strong>Wohlstand durch die 4 Grundfreiheiten im Binnenmarkt:</strong>
+          </p>
+          <ul class="list-disc list-inside space-y-1">
+            <li><strong>Freier Warenverkehr:</strong> Keine Zollgebühren zwischen EU-Ländern.</li>
+            <li><strong>Freier Personenverkehr:</strong> Jeder darf in allen EU-Staaten wohnen, lernen und arbeiten.</li>
+            <li><strong>Freier Dienstleistungsverkehr:</strong> Handwerker und Firmen können überall Aufträge ausführen.</li>
+            <li><strong>Freier Kapitalverkehr:</strong> Geld kann ohne Hindernisse grenzüberschreitend investiert werden.</li>
+          </ul>
+        </div>
+
+        <!-- Zusammenarbeit auf 3 Ebenen -->
+        <div class="bg-amber-50/60 p-4 rounded-2xl border border-amber-200">
+          <h4 class="font-kid font-bold text-amber-950 text-sm sm:text-base mb-1.5 flex items-center gap-2">
+            <span>🤝</span> 4. Die 3 Ebenen der Zusammenarbeit
+          </h4>
+          <ul class="space-y-1.5 list-disc list-inside">
+            <li><strong>Wirtschaftlich:</strong> Binnenmarkt, gemeinsame Währung (Euro), einheitliche Produktnormen und Verbraucherschutz.</li>
+            <li><strong>Politisch:</strong> Gemeinsame Werte (Demokratie, Menschenrechte), Gesetzgebung, Zusammenarbeit in der Außenpolitik.</li>
+            <li><strong>In Krisenzeiten (rescEU):</strong> Katastrophenschutz mit Löschflugzeugen bei Waldbränden, Entsendung von Notärzten bei Pandemien und Hilfslieferungen bei Hochwasser.</li>
+          </ul>
+        </div>
+
+      </div>
+
+      <!-- Modal Footer -->
+      <div class="p-3 bg-slate-50 border-t border-slate-200 text-center">
+        <button onclick="toggleLexicon(false)" class="px-6 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-xl font-kid font-bold text-xs sm:text-sm shadow">
+          Schließen & Quiz fortsetzen
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="py-3 text-center text-xs text-slate-500">
+    <div class="max-w-4xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-1">
+      <span class="font-semibold text-slate-600">Sachunterricht 4. Klasse • Europäische Union im Detail</span>
+      <span class="text-slate-400">Frieden • Demokratie • Binnenmarkt • Solidarität</span>
+    </div>
+  </footer>
+
+  <!-- SCRIPT LOGIC -->
+  <script>
+    // --- 18 RIGOROUS QUESTIONS WITH CLOSE DISTRACTORS & FREE TEXT KEYWORDS ---
+    const rawQuestions = [
+      {
+        id: 1,
+        category: "Grundlagen",
+        icon: "🌍",
+        title: "Was unterscheidet den Kontinent Europa von der Europäischen Union (EU)?",
+        guidanceMC: "Achte genau auf die Unterscheidung zwischen geografischer Landmasse und vertraglichem Staatenverbund.",
+        guidanceFree: "Erkläre kurz: Was ist Europa und was ist die EU? (z. B. Kontinent vs. 27 Staaten)",
+        freeKeywords: ["kontinent", "erdteil", "27", "staaten", "verbund", "gemeinschaft", "länder"],
+        freeSampleAnswer: "Europa ist der geografische Kontinent mit ca. 50 Staaten; die EU ist ein politischer und wirtschaftlicher Zusammenschluss von aktuell 27 dieser Länder.",
+        options: [
+          { text: "Europa ist der geografische Kontinent mit rund 50 Ländern – die EU ist ein politischer und wirtschaftlicher Zusammenschluss von 27 dieser Staaten.", correct: true },
+          { text: "Europa ist der Staatenverbund mit gemeinsamen Gesetzen – die EU bezeichnet hingegen alle 50 Länder des Kontinents.", correct: false },
+          { text: "Europa umfasst alle Länder mit dem Euro als Währung – die EU bezeichnet nur die Länder, die keinen Grenzkontrollen unterliegen.", correct: false },
+          { text: "Europa ist die Freihandelszone von 27 Ländern – die EU ist der gesamte geografische Erdteil von Portugal bis zum Ural.", correct: false }
+        ],
+        hint: "Nicht jedes Land auf der Europakarte gehört auch zum festen Vertragswerk der EU (z. B. die Schweiz oder Norwegen).",
+        explanation: "Exakt! Europa ist der gesamte Erdteil mit fast 50 Staaten. Die EU ist ein verbindlicher Verbund aus derzeit 27 demokratischen Staaten mit gemeinsamen Organen, Verträgen und Gesetzen."
+      },
+      {
+        id: 2,
+        category: "Geschichte & Frieden",
+        icon: "⛏️",
+        title: "Warum gründeten sechs europäische Staaten 1951 die EGKS (Montanunion für Kohle und Stahl)?",
+        guidanceMC: "Welcher tiefere sicherheitspolitische Gedanke steckte hinter der Kontrolle von Kohle und Stahl?",
+        guidanceFree: "Warum war die gemeinsame Kontrolle von Kohle und Stahl so wichtig für den Frieden?",
+        freeKeywords: ["krieg", "waffen", "aufrüsten", "kohle", "stahl", "frieden", "rüsten", "schuman"],
+        freeSampleAnswer: "Kohle und Stahl waren kriegswichtige Güter. Durch die gemeinsame Aufsicht konnte kein Staat heimlich aufrüsten und einen Angriffskrieg vorbereiten.",
+        options: [
+          { text: "Zur gemeinsamen Kontrolle der kriegswichtigen Schwerindustrie, damit kein Land heimlich Waffen herstellen und Krieg führen kann.", correct: true },
+          { text: "Zur Festlegung einheitlicher Preise für Kohle und Stahl, um im weltweiten Handel höhere Gewinne als die USA zu erzielen.", correct: false },
+          { text: "Zur Gründung einer europäischen Bergbau-Gewerkschaft, um die Löhne der Arbeiter in allen Ländern sofort anzugleichen.", correct: false },
+          { text: "Zur vollständigen Stilllegung aller Kohlekraftwerke zugunsten alternativer Energien in Westeuropa.", correct: false }
+        ],
+        hint: "Kohle und Stahl wurden nach 1945 für Panzer, Schienen und Geschütze benötigt. Wer die Rohstoffe teilt, kann keinen Krieg gegeneinander führen.",
+        explanation: "Hervorragend! Nach dem Schuman-Plan (1950) schlossen sich die Staaten 1951 zur EGKS zusammen: Durch die gemeinsame Kontrolle der Schwerindustrie wurde ein Krieg zwischen Frankreich und Deutschland materiell unmöglich."
+      },
+      {
+        id: 3,
+        category: "Gründungsmitglieder",
+        icon: "⭐",
+        title: "Welche SECHS Länder gehörten 1951 und 1957 zu den ersten Gründungsmitgliedern?",
+        guidanceMC: "Achte genau auf die Länderliste: Großbritannien, Spanien oder Österreich kamen erst später hinzu!",
+        guidanceFree: "Nenne mindestens 3 oder alle 6 Gründungsstaaten von 1951!",
+        freeKeywords: ["deutschland", "frankreich", "italien", "belgien", "niederlande", "luxemburg"],
+        freeMinMatch: 3,
+        freeSampleAnswer: "Deutschland, Frankreich, Italien, Belgien, die Niederlande und Luxemburg ('die Sechs').",
+        options: [
+          { text: "Deutschland, Frankreich, Italien, Belgien, die Niederlande und Luxemburg", correct: true },
+          { text: "Deutschland, Frankreich, Großbritannien, Belgien, die Niederlande und Luxemburg", correct: false },
+          { text: "Deutschland, Frankreich, Italien, Österreich, Belgien und die Niederlande", correct: false },
+          { text: "Deutschland, Frankreich, Italien, Spanien, Belgien und Luxemburg", correct: false }
+        ],
+        hint: "Es waren die drei großen Nachbarn Deutschland, Frankreich und Italien sowie die drei Benelux-Staaten.",
+        explanation: "Richtig! Die 'Sechs' waren die Bundesrepublik Deutschland, Frankreich, Italien sowie die drei Benelux-Staaten Belgien, Niederlande und Luxemburg."
+      },
+      {
+        id: 4,
+        category: "Geschichte & Wirtschaft",
+        icon: "📜",
+        title: "Was wurde 1957 mit den 'Römischen Verträgen' und der EWG geschaffen?",
+        guidanceMC: "Was stand im Mittelpunkt der Europäischen Wirtschaftsgemeinschaft?",
+        guidanceFree: "Welches wirtschaftliche Ziel hatte die EWG von 1957? (Stichwort: Zölle / Handel)",
+        freeKeywords: ["zoll", "zölle", "markt", "handel", "gemeinsamer markt", "wirtschaftsgemeinschaft"],
+        freeSampleAnswer: "Die Europäische Wirtschaftsgemeinschaft (EWG) schuf einen gemeinsamen Markt und baute Zölle zwischen den Mitgliedern ab.",
+        options: [
+          { text: "Ein gemeinsamer Markt mit schrittweisem Abbau aller Binnenzölle und freierem Handel zwischen den Mitgliedern.", correct: true },
+          { text: "Die sofortige Einführung des Euros als gemeinsame Barwährung in allen sechs Mitgliedsstaaten.", correct: false },
+          { text: "Die vollständige Vereinheitlichung aller Steuersätze und Gehälter in den sechs Gründerstaaten.", correct: false },
+          { text: "Die Gründung eines gemeinsamen europäischen Außenministeriums mit einer gemeinsamen Armee.", correct: false }
+        ],
+        hint: "EWG steht für Europäische WIRTSCHAFTS-Gemeinschaft. Ziel war es, dass Waren ohne teure Grenzgebühren (Zölle) gehandelt werden.",
+        explanation: "Ganz genau! Mit der EWG schufen die sechs Staaten 1957 einen gemeinsamen Markt. Binnenzölle wurden abgebaut, was zu enormem wirtschaftlichem Aufschwung führte."
+      },
+      {
+        id: 5,
+        category: "Verträge",
+        icon: "✒️",
+        title: "Welcher historische Vertrag begründete 1992/1993 offiziell den Namen 'Europäische Union' (EU)?",
+        guidanceMC: "In welcher niederländischen Grenzstadt wurde der berühmte Vertrag unterzeichnet?",
+        guidanceFree: "Wie heißt der Vertrag von 1992, der die EU begründete? (Name der Stadt)",
+        freeKeywords: ["maastricht", "vertrag von maastricht"],
+        freeSampleAnswer: "Der Vertrag von Maastricht (Niederlande).",
+        options: [
+          { text: "Der Vertrag von Maastricht (Niederlande)", correct: true },
+          { text: "Der Vertrag von Rom (Italien)", correct: false },
+          { text: "Das Abkommen von Schengen (Luxemburg)", correct: false },
+          { text: "Der Vertrag von Lissabon (Portugal)", correct: false }
+        ],
+        hint: "Die Stadt liegt in den Niederlanden, ganz nah am Dreiländereck zu Deutschland und Belgien.",
+        explanation: "Sehr gut! Der Vertrag von Maastricht (unterzeichnet 1992, in Kraft 1993) wandelte die reine Wirtschaftsgemeinschaft in die Europäische Union um und schuf die Unionsbürgerschaft."
+      },
+      {
+        id: 6,
+        category: "Ziele der EU",
+        icon: "🕊️",
+        title: "Wie sichert die EU heute ganz konkret den dauerhaften Frieden zwischen ihren Mitgliedern?",
+        guidanceMC: "Warum führt Streit in der EU heute nicht mehr zu Krieg?",
+        guidanceFree: "Mit welchen Mitteln sichert die EU den Frieden untereinander? (z. B. Verträge, Verhandlungen, Gesetze)",
+        freeKeywords: ["verhandlung", "verhandeln", "verträge", "gesetze", "gespräche", "tisch", "recht", "zusammenarbeit"],
+        freeSampleAnswer: "Durch bindende Gesetze, enge wirtschaftliche Abhängigkeit und friedliche Verhandlungen am Konferenztisch statt mit Waffen.",
+        options: [
+          { text: "Durch feste Gesetze, enge wirtschaftliche Verflechtung und friedliche Verhandlungen am Konferenztisch statt mit Waffen.", correct: true },
+          { text: "Durch den Aufbau eines gemeinsamen europäischen Heeres, das alle nationalen Armeen komplett ersetzt hat.", correct: false },
+          { text: "Durch die Errichtung streng überwachter Grenzzäune und Mauern zwischen allen Mitgliedsländern.", correct: false },
+          { text: "Indem allen Mitgliedsstaaten verboten wird, eine eigene Außenpolitik mit Nachbarländern zu führen.", correct: false }
+        ],
+        hint: "Wer wirtschaftlich eng zusammenarbeitet und täglich in Gremien debattiert, für den wäre ein Krieg der eigene wirtschaftliche Ruin.",
+        explanation: "Absolut richtig! Die EU erhielt dafür 2012 den Friedensnobelpreis: Streitfragen werden vor Gerichten oder an Verhandlungstischen gelöst, nicht auf Schlachtfeldern."
+      },
+      {
+        id: 7,
+        category: "Wohlstand & Binnenmarkt",
+        icon: "💶",
+        title: "Welche 'Vier Grundfreiheiten' schaffen Wohlstand im europäischen Binnenmarkt?",
+        guidanceMC: "Welche vier Freiheiten gelten im Binnenmarkt für Wirtschaft und Bürger?",
+        guidanceFree: "Nenne die 4 Grundfreiheiten im Binnenmarkt! (Waren, ...)",
+        freeKeywords: ["waren", "personen", "dienstleistung", "kapital", "geld", "warenverkehr", "personenverkehr"],
+        freeMinMatch: 2,
+        freeSampleAnswer: "Freier Verkehr von Waren, Personen, Dienstleistungen und Kapital (Geld).",
+        options: [
+          { text: "Freier Verkehr von Waren, Personen, Dienstleistungen und Kapital (Geld).", correct: true },
+          { text: "Freier Verkehr von Rohstoffen, Medien, Schulausweisen und Währungen.", correct: false },
+          { text: "Freier Verkehr von Industriemaschinen, Zeitungen, Feiertagen und Energie.", correct: false },
+          { text: "Freier Verkehr von Waren, Zollabgaben, Steuersätzen und Staatsgrenzen.", correct: false }
+        ],
+        hint: "Es geht darum, dass Waren zollfrei reisen, Bürger überall arbeiten, Firmen Dienstleistungen anbieten und Geld investiert werden kann.",
+        explanation: "Starkes Wissen! Die 'Vier Freiheiten' bilden das Herzstück des EU-Binnenmarktes: freier Waren-, Personen-, Dienstleistungs- und Kapitalverkehr für über 440 Millionen Menschen."
+      },
+      {
+        id: 8,
+        category: "Organe: Kommission",
+        icon: "🏢",
+        title: "Welche Hauptaufgabe hat die Europäische Kommission in Brüssel?",
+        guidanceMC: "Welches alleinige Vorrecht besitzt die EU-Kommission bei Gesetzen?",
+        guidanceFree: "Was macht die EU-Kommission? (Stichwort: Gesetze vorschlagen / Hüterin der Verträge)",
+        freeKeywords: ["gesetze", "vorschlagen", "gesetzesvorschlag", "initiativrecht", "hüterin der verträge", "verträge überwachen", "kontrollieren"],
+        freeSampleAnswer: "Sie schlägt als einziges Organ neue Gesetze vor und achtet als 'Hüterin der Verträge' darauf, dass die Länder sich an das EU-Recht halten.",
+        options: [
+          { text: "Sie hat das alleinige Vorschlagsrecht für Gesetze ('Initiativrecht') und wacht als 'Hüterin der Verträge' über deren Einhaltung.", correct: true },
+          { text: "Sie beschließt alle EU-Gesetze endgültig allein, ohne dass Parlament oder Fachminister mitstimmen dürfen.", correct: false },
+          { text: "Sie verurteilt Straftäter und leitet die örtlichen Polizeidienststellen der 27 Mitgliedsländer.", correct: false },
+          { text: "Sie ernennt die Bundeskanzler und Ministerpräsidenten der einzelnen europäischen Staaten.", correct: false }
+        ],
+        hint: "Die Kommission ist quasi die Exekutive/Regierung der EU. Nur sie darf Gesetzentwürfe erarbeiten und einbringen.",
+        explanation: "Perfekt! Die Europäische Kommission unter ihrer Präsidentin hat das alleinige Initiativrecht für EU-Gesetze und überwacht deren Umsetzung durch die Mitgliedsstaaten."
+      },
+      {
+        id: 9,
+        category: "Organe: Parlament",
+        icon: "🏛️",
+        title: "Wie entsteht das Europäische Parlament und welche Befugnisse hat es?",
+        guidanceMC: "Von wem wird das Parlament gewählt und was beschließt es?",
+        guidanceFree: "Wer wählt das Europäische Parlament und was sind seine Aufgaben?",
+        freeKeywords: ["bürger", "gewählt", "wahl", "gesetze", "haushalt", "budget", "beschließen"],
+        freeSampleAnswer: "Es wird alle 5 Jahre direkt von den EU-Bürgern gewählt. Zusammen mit dem Rat beschließt es Gesetze und das EU-Budget.",
+        options: [
+          { text: "Es wird alle 5 Jahre direkt von den Bürgerinnen und Bürgern gewählt; es beschließt Gesetze und Haushalt gemeinsam mit dem Rat.", correct: true },
+          { text: "Es wird von den 27 Regierungschefs ernannt; es berät nur, darf aber über Gesetze niemals mit abstimmen.", correct: false },
+          { text: "Es setzt sich aus den Richtern der höchsten nationalen Gerichte zusammen und verhängt Geldstrafen.", correct: false },
+          { text: "Es wird von den großen europäischen Industrieunternehmen finanziert und wählt den UN-Generalsekretär.", correct: false }
+        ],
+        hint: "Es ist die Bürgerkammer der EU! Alle wahlberechtigten Bürgerinnen und Bürger in den 27 Ländern dürfen bei der Europawahl mitstimmen.",
+        explanation: "Genau! Das Europäische Parlament vertritt rund 450 Millionen Menschen. Kein Gesetz tritt in Kraft, wenn das Parlament und der Ministerrat ihm nicht zustimmen."
+      },
+      {
+        id: 10,
+        category: "Organe: Rat der EU",
+        icon: "👥",
+        title: "Wer sitzt im 'Rat der Europäischen Union' (auch Ministerrat genannt)?",
+        guidanceMC: "Wer reist an, wenn der Rat der EU tagt?",
+        guidanceFree: "Wer vertritt die Mitgliedsstaaten im Rat der EU? (Stichwort: Fachminister)",
+        freeKeywords: ["minister", "fachminister", "fachministerinnen", "umweltminister", "finanzminister", "nationale minister"],
+        freeSampleAnswer: "Die jeweiligen Fachministerinnen und Fachminister aus allen 27 Mitgliedstaaten (z. B. alle 27 Umweltminister).",
+        options: [
+          { text: "Die jeweiligen Fachministerinnen und Fachminister aller 27 Mitgliedsstaaten (z. B. alle 27 Umwelt- oder Finanzminister).", correct: true },
+          { text: "Die ständigen Staatspräsidenten und Bundeskanzler aller 27 Mitgliedsstaaten.", correct: false },
+          { text: "Die 27 ernannten EU-Kommissare der Europäischen Kommission.", correct: false },
+          { text: "Die 27 Bürgermeister der europäischen Hauptstädte.", correct: false }
+        ],
+        hint: "Je nach Thema treffen sich andere Politiker: Geht es um Umweltschutz, reisen die 27 Umweltminister nach Brüssel oder Luxemburg.",
+        explanation: "Richtig! Im Rat der EU verhandeln die Fachminister der nationalen Regierungen. Gemeinsam mit dem Europäischen Parlament bilden sie den Gesetzgeber der EU."
+      },
+      {
+        id: 11,
+        category: "Organe: Europäischer Rat",
+        icon: "👑",
+        title: "Was unterscheidet den 'Europäischen Rat' vom 'Rat der EU' (Ministerrat)?",
+        guidanceMC: "Wer nimmt am Europäischen Rat (den großen EU-Gipfeltreffen) teil?",
+        guidanceFree: "Wer trifft sich im Europäischen Rat und was tun sie? (Stichwort: Staats- und Regierungschefs / Leitlinien)",
+        freeKeywords: ["staatschefs", "regierungschefs", "kanzler", "präsidenten", "leitlinien", "richtung", "gipfel"],
+        freeSampleAnswer: "Im Europäischen Rat treffen sich die 27 Staats- und Regierungschefs (Kanzler & Präsidenten); sie bestimmen die großen politischen Leitlinien.",
+        options: [
+          { text: "Im Europäischen Rat treffen sich die 27 Staats- und Regierungschefs (Kanzler & Präsidenten), um die langfristigen politischen Leitlinien festzulegen.", correct: true },
+          { text: "Im Europäischen Rat sitzen die Richter des Gerichtshofs, um über Verstöße gegen die Menschenrechte zu urteilen.", correct: false },
+          { text: "Der Europäische Rat besteht aus den Abgeordneten des Parlaments, die neue Gesetzentwürfe ausarbeiten.", correct: false },
+          { text: "Es gibt keinen Unterschied, die beiden Bezeichnungen meinen exakt dasselbe Gremium.", correct: false }
+        ],
+        hint: "Denke an den deutschen Bundeskanzler oder den französischen Präsidenten: Sie treffen sich bei den sogenannten EU-Gipfeln.",
+        explanation: "Sehr scharfsinnig! Der Europäische Rat (EU-Gipfel) besteht aus den Staats- und Regierungschefs. Sie machen keine Detailgesetze, bestimmen aber die politische Richtung bei Zukunftsfragen."
+      },
+      {
+        id: 12,
+        category: "Organe: Gerichtshof",
+        icon: "⚖️",
+        title: "Wofür sorgt der Europäische Gerichtshof (EuGH) mit Sitz in Luxemburg?",
+        guidanceMC: "Welche Rolle spielt das oberste Gericht der EU?",
+        guidanceFree: "Was ist die Aufgabe des EuGH in Luxemburg?",
+        freeKeywords: ["recht", "eu-recht", "gesetze", "überwachen", "auslegung", "vertragstreue", "einhaltung", "gericht"],
+        freeSampleAnswer: "Er sorgt dafür, dass das EU-Recht in allen Mitgliedsstaaten gleich ausgelegt und von allen Regierungen eingehalten wird.",
+        options: [
+          { text: "Er sorgt dafür, dass EU-Recht in allen Mitgliedsstaaten einheitlich ausgelegt wird und Regierungen sich an die Verträge halten.", correct: true },
+          { text: "Er führt normale Strafprozesse bei Diebstählen in den einzelnen Landkreisen und Städten durch.", correct: false },
+          { text: "Er prüft ausschließlich die jährlichen Rechnungsbelege und Kontoauszüge der EU-Verwaltung.", correct: false },
+          { text: "Er entscheidet über Streitigkeiten bei internationalen Fußballspielen und Sportturnieren.", correct: false }
+        ],
+        hint: "Wenn ein Land ein EU-Umweltgesetz ignoriert, kann der EuGH feststellen, dass das Land gegen die Verträge verstößt, und Strafen verhängen.",
+        explanation: "Hervorragend! Der EuGH ist das oberste rechtliche Organ der EU. Seine Urteile sichern, dass EU-Bürger und Unternehmen in allen Ländern die gleichen Rechte genießen."
+      },
+      {
+        id: 13,
+        category: "Ebenen der Zusammenarbeit",
+        icon: "🤝",
+        title: "Auf welchen DREI Hauptebenen arbeiten die 27 EU-Staaten besonders eng zusammen?",
+        guidanceMC: "Welche drei Lebensbereiche prägen die europäische Zusammenarbeit?",
+        guidanceFree: "Nenne die 3 Hauptebenen der EU-Zusammenarbeit! (z. B. Wirtschaft...)",
+        freeKeywords: ["wirtschaft", "politik", "krise", "krisen", "krisenzeiten", "katastrophen", "wirtschaftlich", "politisch"],
+        freeMinMatch: 2,
+        freeSampleAnswer: "Wirtschaftlich (Binnenmarkt & Währung), politisch (Werte & Gesetze) und in Krisenzeiten (Zivilschutz & Solidarität).",
+        options: [
+          { text: "Wirtschaftlich (Binnenmarkt & Währung), politisch (gemeinsame Werte & Außenpolitik) und in Krisenzeiten (Katastrophenschutz & Notfallhilfe).", correct: true },
+          { text: "Nur wirtschaftlich bei Zöllen sowie militärisch durch eine gemeinsame Landesverteidigung.", correct: false },
+          { text: "Ausschließlich auf sportlicher Ebene bei Turnieren und bei gemeinsamen Schulfesten.", correct: false },
+          { text: "Nur bei religiösen Feiertagen und der Verteilung von Zeitungen.", correct: false }
+        ],
+        hint: "Es umfasst das tägliche Geld & Handeln, die gemeinsamen Gesetze & Werte sowie gegenseitige Hilfe bei Notständen.",
+        explanation: "Exakt! Die EU stützt sich auf wirtschaftliche Verflechtung, politische Zusammenarbeit und gelebte Solidarität in Krisenzeiten."
+      },
+      {
+        id: 14,
+        category: "Krisen & Solidarität",
+        icon: "🚒",
+        title: "Wie funktioniert die europäische Solidarität in akuten Krisenzeiten (Katastrophenschutz rescEU)?",
+        guidanceMC: "Wie helfen sich die EU-Länder gegenseitig bei Naturkatastrophen oder Pandemien?",
+        guidanceFree: "Wie helfen sich EU-Länder bei Katastrophen wie Waldbränden oder Flut? (z. B. rescEU)",
+        freeKeywords: ["löschflugzeuge", "feuerwehr", "hilfe", "katastrophenschutz", "ärzte", "medizin", "resceu", "solidarität", "ausrüstung"],
+        freeSampleAnswer: "Sie schicken sich gegenseitig Löschflugzeuge bei Waldbränden, Notärzte bei Pandemien und Rettungskräfte bei Flutkatastrophen.",
+        options: [
+          { text: "Sie schicken sich gegenseitig Löschflugzeuge bei Waldbränden, Notärzte bei Pandemien und Spezialausrüstung bei Flutkatastrophen.", correct: true },
+          { text: "Jedes betroffene Land schließt sofort seine Grenzen und muss alle Hilfsangebote der Nachbarn ablehnen.", correct: false },
+          { text: "Die betroffenen Länder müssen sofort hohe Strafgebühren an die Europäische Kommission überweisen.", correct: false },
+          { text: "Die Unterstützung beschränkt sich ausschließlich auf schriftliche Beileidsbekundungen ohne praktische Hilfe.", correct: false }
+        ],
+        hint: "Denke an Waldbrände im Mittelmeer oder Hochwasser: Deutsche THW-Kräfte oder französische Löschflugzeuge fliegen blitzschnell ins Notgebiet.",
+        explanation: "Wunderbar! Über rescEU und das EU-Katastrophenschutzzentrum wird Rettungsequipment gemeinsam vorgehalten und in Minutenschnelle dorthin geschickt, wo Menschenleben in Gefahr sind."
+      },
+      {
+        id: 15,
+        category: "Reisen & Grenzen",
+        icon: "🛂",
+        title: "Was regelt das berühmte Schengener Abkommen für das Reisen in Europa?",
+        guidanceMC: "Was passiert an den Binnengrenzen zwischen Schengen-Ländern?",
+        guidanceFree: "Was bedeutet das Schengener Abkommen für Urlaubsreisen? (Stichwort: Grenzkontrollen)",
+        freeKeywords: ["grenzkontrollen", "passkontrollen", "grenzen", "reisen", "ohne kontrolle", "freies reisen", "ausweis"],
+        freeSampleAnswer: "Den Wegfall dauerhafter Grenzkontrollen an den Binnengrenzen zwischen den Schengen-Staaten.",
+        options: [
+          { text: "Den Wegfall regelmäßiger Grenzkontrollen an den Binnengrenzen bei gleichzeitigem verstärktem Schutz der gemeinsamen Außengrenzen.", correct: true },
+          { text: "Dass Reisende vor jedem Grenzübertritt ein Visum im Konsulat beantragen und vorlegen müssen.", correct: false },
+          { text: "Dass Auslandsreisen in Nachbarstaaten ausschließlich noch mit der Eisenbahn erlaubt sind.", correct: false },
+          { text: "Die vollständige Abschaffung aller Reisepässe und Personalausweise im gesamten europäischen Raum.", correct: false }
+        ],
+        hint: "Fährst du von Deutschland nach Frankreich, Italien oder Österreich, kannst du meist ohne Anzuhalten über die Grenze fahren.",
+        explanation: "Klasse! Benannt nach dem Luxemburger Ort Schengen, ermöglicht das Abkommen freies Reisen ohne Grenzkontrollen zwischen den Teilnehmerstaaten bei gleichzeitigem Schutz der Außengrenzen."
+      },
+      {
+        id: 16,
+        category: "Geschichte & Austritt",
+        icon: "🇬🇧",
+        title: "Welcher Mitgliedsstaat trat nach einer Volksabstimmung am 31. Januar 2020 aus der EU aus ('Brexit')?",
+        guidanceMC: "Um welchen Inselstaat mit London als Hauptstadt handelte es sich?",
+        guidanceFree: "Welches Land hat die EU 2020 verlassen? (Staat oder Begriff)",
+        freeKeywords: ["großbritannien", "grossbritannien", "uk", "vereinigtes königreich", "england", "brexit", "united kingdom"],
+        freeSampleAnswer: "Das Vereinigte Königreich (Großbritannien).",
+        options: [
+          { text: "Das Vereinigte Königreich (Großbritannien)", correct: true },
+          { text: "Das Königreich Dänemark", correct: false },
+          { text: "Die Schweizerische Eidgenossenschaft", correct: false },
+          { text: "Die Republik Irland", correct: false }
+        ],
+        hint: "Die Schweiz war nie in der EU; Dänemark und Irland sind weiterhin Mitglieder. Es handelt sich um den Nachbarstaat jenseits des Ärmelkanals.",
+        explanation: "Stimmt genau! Die britischen Bürger stimmten 2016 knapp für den Austritt. Nach jahrelangen Verhandlungen verließ das Vereinigte Königreich 2020 die EU."
+      },
+      {
+        id: 17,
+        category: "Geografie & Mitglieder",
+        icon: "🇨🇭",
+        title: "Welches wohlhabende Nachbarland Deutschlands liegt mitten in Europa, ist aber KEIN Mitglied der EU?",
+        guidanceMC: "Welcher neutrale Alpenstaat arbeitet zwar eng mit der EU zusammen, trat ihr aber nie bei?",
+        guidanceFree: "Nenne das wohlhabende Alpenland mitten in Europa, das bis heute kein EU-Mitglied ist!",
+        freeKeywords: ["schweiz", "die schweiz", "swiss", "schweizerische eidgenossenschaft"],
+        freeSampleAnswer: "Die Schweiz (sowie z. B. auch Norwegen oder Island).",
+        options: [
+          { text: "Die Schweiz (hat sich in Volksabstimmungen stets gegen einen Beitritt entschieden)", correct: true },
+          { text: "Österreich (ist bis heute neutral geblieben und gehört nicht zur EU)", correct: false },
+          { text: "Belgien (gehört nur zur EWG, nicht aber zur Europäischen Union)", correct: false },
+          { text: "Die Niederlande (waren Gründungsmitglied, traten 2004 jedoch wieder aus)", correct: false }
+        ],
+        hint: "Österreich trat 1995 bei; Belgien und Niederlande waren Gründungsstaaten. Dieses Land hat Bern als Bundesstadt.",
+        explanation: "Sehr gut! Die Schweiz hat sich in mehreren Volksabstimmungen gegen einen Beitritt entschieden. Sie arbeitet über bilaterale Verträge eng mit der EU zusammen, ist aber kein Vollmitglied."
+      },
+      {
+        id: 18,
+        category: "Geografische Rekorde",
+        icon: "🏔️",
+        title: "Welcher ist der höchste Berg und welcher der längste Fluss INNERHALB des heutigen EU-Gebiets?",
+        guidanceMC: "Achte darauf: Wolga und Elbrus liegen in Russland (nicht in der EU)!",
+        guidanceFree: "Wie heißen der höchste Berg (in den Alpen) und der längste Fluss der EU?",
+        freeKeywords: ["mont blanc", "montblanc", "donau"],
+        freeMinMatch: 1,
+        freeSampleAnswer: "Höchster Berg: Mont Blanc (4.809 m in den Alpen) • Längster Fluss: Die Donau (ca. 2.857 km).",
+        options: [
+          { text: "Höchster Berg: Mont Blanc (4.809 m in den Alpen) • Längster Fluss: Die Donau (ca. 2.857 km)", correct: true },
+          { text: "Höchster Berg: Der Elbrus (5.642 m) • Längster Fluss: Die Wolga (3.530 km)", correct: false },
+          { text: "Höchster Berg: Die Zugspitze (2.962 m) • Längster Fluss: Der Rhein (1.233 km)", correct: false },
+          { text: "Höchster Berg: Das Matterhorn (4.478 m) • Längster Fluss: Die Elbe (1.094 km)", correct: false }
+        ],
+        hint: "Die Zugspitze ist nur in Deutschland der höchste Berg; der Elbrus und die Wolga liegen in Russland außerhalb der EU. Der Mont Blanc liegt an der Grenze zwischen Frankreich und Italien.",
+        explanation: "Glanzleistung! Der Mont Blanc in den Alpen ist mit 4.809 Metern der höchste Gipfel der EU. Die Donau entspringt im Schwarzwald und ist der mit Abstand längste Fluss, der durch das EU-Gebiet fließt."
+      }
+    ];
+
+    // Helper: Shuffle array in place (Fisher-Yates)
+    function shuffleArray(array) {
+      const arr = [...array];
+      for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+      }
+      return arr;
+    }
+
+    // --- SOUND ENGINE (Web Audio API) ---
+    let soundEnabled = true;
+    let audioCtx = null;
+
+    function initAudio() {
+      if (!audioCtx) {
+        audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      }
+    }
+
+    function playTone(freq, type, duration, delay = 0) {
+      if (!soundEnabled) return;
+      try {
+        initAudio();
+        setTimeout(() => {
+          const osc = audioCtx.createOscillator();
+          const gain = audioCtx.createGain();
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+          gain.gain.setValueAtTime(0.09, audioCtx.currentTime);
+          gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+          osc.connect(gain);
+          gain.connect(audioCtx.destination);
+          osc.start();
+          osc.stop(audioCtx.currentTime + duration);
+        }, delay * 1000);
+      } catch (e) {
+        console.warn("Audio blocked", e);
+      }
+    }
+
+    function playSuccessSound() {
+      playTone(523.25, 'triangle', 0.12, 0);    // C5
+      playTone(659.25, 'triangle', 0.12, 0.08); // E5
+      playTone(783.99, 'triangle', 0.18, 0.16); // G5
+      playTone(1046.50, 'sine', 0.3, 0.24);    // C6
+    }
+
+    function playErrorSound() {
+      playTone(280, 'sawtooth', 0.18, 0);
+      playTone(210, 'sawtooth', 0.3, 0.12);
+    }
+
+    function playCheerFanfare() {
+      const notes = [523.25, 659.25, 783.99, 1046.50, 880.0, 1046.50];
+      notes.forEach((f, i) => playTone(f, 'triangle', 0.22, i * 0.1));
+    }
+
+    function toggleAudio() {
+      soundEnabled = !soundEnabled;
+      const soundBtn = document.getElementById('soundBtn');
+      const soundIcon = document.getElementById('soundIcon');
+      const soundLabel = document.getElementById('soundLabel');
+      
+      if (soundEnabled) {
+        soundIcon.setAttribute('data-lucide', 'volume-2');
+        soundLabel.innerText = "Ton an";
+        soundBtn.classList.remove('opacity-50');
+        playTone(550, 'sine', 0.08, 0);
+      } else {
+        soundIcon.setAttribute('data-lucide', 'volume-x');
+        soundLabel.innerText = "Ton aus";
+        soundBtn.classList.add('opacity-50');
+      }
+      lucide.createIcons();
+    }
+
+    // --- QUIZ GAME STATE ---
+    let selectedMode = 'mc'; // 'mc' or 'free'
+    let currentQIndex = 0;
+    let score = 0;
+    let playerName = "";
+    let answeredCurrent = false;
+    let currentShuffledOptions = [];
+    let freitextPointsGiven = false;
+
+    function setQuizMode(mode) {
+      selectedMode = mode;
+      const cardMC = document.getElementById('modeCard_mc');
+      const cardFree = document.getElementById('modeCard_free');
+
+      if (mode === 'mc') {
+        cardMC.className = "cursor-pointer border-2 p-4 rounded-2xl transition-all flex items-start gap-3.5 bg-blue-50/60 border-blue-500 shadow-xs relative";
+        cardFree.className = "cursor-pointer border-2 p-4 rounded-2xl transition-all flex items-start gap-3.5 bg-white border-slate-200 hover:border-purple-400 hover:bg-purple-50/30 shadow-xs relative";
+        cardMC.querySelector('input').checked = true;
+      } else {
+        cardFree.className = "cursor-pointer border-2 p-4 rounded-2xl transition-all flex items-start gap-3.5 bg-purple-50/60 border-purple-500 shadow-xs relative";
+        cardMC.className = "cursor-pointer border-2 p-4 rounded-2xl transition-all flex items-start gap-3.5 bg-white border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 shadow-xs relative";
+        cardFree.querySelector('input').checked = true;
+      }
+    }
+
+    function startQuiz() {
+      initAudio();
+      const input = document.getElementById('playerName').value.trim();
+      playerName = input !== "" ? input : "Klasse 4";
+      currentQIndex = 0;
+      score = 0;
+      updateScoreDisplay();
+
+      // Update Header Mode Badge
+      const modeBadge = document.getElementById('currentModeBadge');
+      if (selectedMode === 'mc') {
+        modeBadge.innerText = "Multiple Choice";
+        modeBadge.className = "text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-blue-800 bg-blue-100 px-2 py-0.5 rounded-full hidden sm:inline-block";
+      } else {
+        modeBadge.innerText = "Freitext-Challenge";
+        modeBadge.className = "text-[10px] sm:text-[11px] uppercase font-bold tracking-wider text-purple-800 bg-purple-100 px-2 py-0.5 rounded-full hidden sm:inline-block";
+      }
+
+      document.getElementById('screenStart').classList.add('hidden');
+      document.getElementById('screenResult').classList.add('hidden');
+      document.getElementById('screenQuiz').classList.remove('hidden');
+
+      loadQuestion(currentQIndex);
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function goToStart() {
+      document.getElementById('screenQuiz').classList.add('hidden');
+      document.getElementById('screenResult').classList.add('hidden');
+      document.getElementById('screenStart').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function restartQuiz() {
+      goToStart();
+    }
+
+    function updateScoreDisplay() {
+      document.getElementById('headerStars').innerText = score;
+      document.getElementById('currentScoreDisplay').innerText = `${score} von ${rawQuestions.length} richtig`;
+    }
+
+    function loadQuestion(index) {
+      answeredCurrent = false;
+      freitextPointsGiven = false;
+      const q = rawQuestions[index];
+
+      // Reset feedback and hints
+      document.getElementById('feedbackBox').classList.add('hidden');
+      document.getElementById('hintBox').classList.add('hidden');
+      document.getElementById('hintBtn').classList.remove('hidden');
+      document.getElementById('freeTextTeacherOverride').classList.add('hidden');
+
+      // Top info bar
+      document.getElementById('badgeCategory').innerText = q.category;
+      document.getElementById('questionStepText').innerText = `Frage ${index + 1} von ${rawQuestions.length}`;
+      document.getElementById('progressBar').style.width = `${Math.round(((index + 1) / rawQuestions.length) * 100)}%`;
+      document.getElementById('qIconContainer').innerText = q.icon;
+      document.getElementById('questionTitle').innerText = q.title;
+      document.getElementById('hintText').innerText = q.hint;
+
+      const guidance = document.getElementById('questionGuidance');
+      const mcContainer = document.getElementById('mcContainer');
+      const freeContainer = document.getElementById('freeTextContainer');
+
+      if (selectedMode === 'mc') {
+        mcContainer.classList.remove('hidden');
+        freeContainer.classList.add('hidden');
+        guidance.innerText = q.guidanceMC;
+
+        // CRUCIAL: WILD SHUFFLE of options for every single question!
+        currentShuffledOptions = shuffleArray(q.options);
+        mcContainer.innerHTML = "";
+
+        currentShuffledOptions.forEach((opt, optIdx) => {
+          const btn = document.createElement('button');
+          btn.id = `optBtn_${optIdx}`;
+          btn.className = `p-3.5 sm:p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-500 hover:bg-blue-50/40 text-left font-semibold text-slate-800 transition-all flex items-start gap-3 group shadow-xs active:scale-[0.99]`;
+          btn.onclick = () => selectSingleChoice(optIdx);
+
+          const letter = String.fromCharCode(65 + optIdx);
+          btn.innerHTML = `
+            <div class="w-7 h-7 rounded-xl bg-slate-100 group-hover:bg-blue-700 group-hover:text-white text-slate-700 font-kid font-bold flex items-center justify-center shrink-0 mt-0.5 transition-colors">
+              ${letter}
+            </div>
+            <span class="text-xs sm:text-sm leading-relaxed flex-1">${opt.text}</span>
+          `;
+          mcContainer.appendChild(btn);
+        });
+
+      } else {
+        // Freitext Mode
+        mcContainer.classList.add('hidden');
+        freeContainer.classList.remove('hidden');
+        guidance.innerText = q.guidanceFree;
+
+        const textInput = document.getElementById('freeTextInput');
+        textInput.value = "";
+        textInput.disabled = false;
+        textInput.focus();
+        document.getElementById('submitFreeTextBtn').classList.remove('opacity-50', 'pointer-events-none');
+      }
+
+      lucide.createIcons();
+    }
+
+    // --- MULTIPLE CHOICE HANDLER ---
+    function selectSingleChoice(chosenIdx) {
+      if (answeredCurrent) return;
+      answeredCurrent = true;
+
+      const q = rawQuestions[currentQIndex];
+      const selectedOption = currentShuffledOptions[chosenIdx];
+      const isCorrect = selectedOption.correct;
+
+      currentShuffledOptions.forEach((opt, idx) => {
+        const b = document.getElementById(`optBtn_${idx}`);
+        b.classList.remove('hover:border-blue-500', 'hover:bg-blue-50/40', 'active:scale-[0.99]');
+        b.classList.add('pointer-events-none');
+
+        if (opt.correct) {
+          b.classList.remove('border-slate-200', 'bg-white');
+          b.classList.add('border-emerald-500', 'bg-emerald-50', 'text-emerald-950');
+        } else if (idx === chosenIdx) {
+          b.classList.remove('border-slate-200', 'bg-white');
+          b.classList.add('border-rose-400', 'bg-rose-50', 'text-rose-950');
+        } else {
+          b.classList.add('opacity-45');
+        }
+      });
+
+      if (isCorrect) {
+        score++;
+        updateScoreDisplay();
+        playSuccessSound();
+        showFeedback(true, "Exzellent kombiniert & genau gelesen!", q.explanation);
+      } else {
+        playErrorSound();
+        showFeedback(false, "Knapp daneben!", q.explanation);
+      }
+    }
+
+    // --- FREITEXT HANDLER (Flexible & Tolerant) ---
+    function normalizeStr(str) {
+      return str.toLowerCase()
+        .replace(/[.,\/#!$%\^&\*;:{}=\-_`~()]/g, "")
+        .replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss")
+        .trim();
+    }
+
+    function checkFreeTextAnswer() {
+      if (answeredCurrent) return;
+      
+      const q = rawQuestions[currentQIndex];
+      const rawInput = document.getElementById('freeTextInput').value.trim();
+      
+      if (rawInput === "") {
+        playTone(300, 'sawtooth', 0.1);
+        return;
+      }
+
+      answeredCurrent = true;
+      document.getElementById('freeTextInput').disabled = true;
+      document.getElementById('submitFreeTextBtn').classList.add('opacity-50', 'pointer-events-none');
+
+      const normInput = normalizeStr(rawInput);
+      
+      // Count matching keywords
+      let matchCount = 0;
+      q.freeKeywords.forEach(kw => {
+        const normKw = normalizeStr(kw);
+        if (normInput.includes(normKw)) {
+          matchCount++;
+        }
+      });
+
+      const requiredMatches = q.freeMinMatch || 1;
+      const isRecognized = matchCount >= requiredMatches;
+
+      if (isRecognized) {
+        score++;
+        freitextPointsGiven = true;
+        updateScoreDisplay();
+        playSuccessSound();
+        showFeedback(true, "Super! Deine Antwort wurde als richtig erkannt!", 
+          `<strong>Musterlösung:</strong> ${q.freeSampleAnswer}<br><br>${q.explanation}`);
+      } else {
+        playErrorSound();
+        // Give option for teacher/student to claim point if worded differently
+        document.getElementById('freeTextTeacherOverride').classList.remove('hidden');
+        showFeedback(false, "Deine Eingabe weicht von den Schlüsselbegriffen ab.", 
+          `<strong>Deine Antwort:</strong> "${rawInput}"<br><strong>Musterlösung:</strong> ${q.freeSampleAnswer}<br><br>${q.explanation}`);
+      }
+    }
+
+    function overrideFreitextPoint() {
+      if (!freitextPointsGiven) {
+        score++;
+        freitextPointsGiven = true;
+        updateScoreDisplay();
+        playSuccessSound();
+        const overrideBox = document.getElementById('freeTextTeacherOverride');
+        overrideBox.innerHTML = `<span class="text-emerald-700 font-bold flex items-center gap-1.5"><i data-lucide="check" class="w-4 h-4"></i> Punkt erfolgreich nachträglich anerkannt!</span>`;
+        lucide.createIcons();
+      }
+    }
+
+    // --- FEEDBACK & NAVIGATION ---
+    function showFeedback(isSuccess, title, explanation) {
+      const box = document.getElementById('feedbackBox');
+      const icon = document.getElementById('feedbackIcon');
+      const fTitle = document.getElementById('feedbackTitle');
+      const fText = document.getElementById('feedbackText');
+      const nextBtn = document.getElementById('nextBtn');
+
+      box.classList.remove('hidden', 'bg-emerald-50', 'border-emerald-300', 'text-emerald-950', 'bg-amber-50', 'border-amber-300', 'text-amber-950');
+
+      if (isSuccess) {
+        box.classList.add('bg-emerald-50', 'border-emerald-300', 'text-emerald-950');
+        icon.className = "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-emerald-600 text-white font-bold";
+        icon.innerHTML = `<i data-lucide="check" class="w-4 h-4"></i>`;
+      } else {
+        box.classList.add('bg-amber-50', 'border-amber-300', 'text-amber-950');
+        icon.className = "w-8 h-8 rounded-xl flex items-center justify-center shrink-0 bg-amber-500 text-white font-bold";
+        icon.innerHTML = `<i data-lucide="info" class="w-4 h-4"></i>`;
+      }
+
+      fTitle.innerText = title;
+      fText.innerHTML = explanation;
+
+      if (currentQIndex === rawQuestions.length - 1) {
+        nextBtn.innerHTML = `<span>Zur Siegerehrung & Urkunde</span> <i data-lucide="award" class="w-4 h-4"></i>`;
+      } else {
+        nextBtn.innerHTML = `<span>Nächste Frage</span> <i data-lucide="arrow-right" class="w-4 h-4"></i>`;
+      }
+
+      lucide.createIcons();
+      box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function showHint() {
+      const hintBox = document.getElementById('hintBox');
+      hintBox.classList.remove('hidden');
+      document.getElementById('hintBtn').classList.add('hidden');
+      playTone(440, 'sine', 0.08, 0);
+      lucide.createIcons();
+    }
+
+    function nextQuestion() {
+      if (currentQIndex < rawQuestions.length - 1) {
+        currentQIndex++;
+        loadQuestion(currentQIndex);
+      } else {
+        finishQuiz();
+      }
+    }
+
+    function finishQuiz() {
+      document.getElementById('screenQuiz').classList.add('hidden');
+      document.getElementById('screenResult').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+
+      document.getElementById('resPlayerName').innerText = playerName;
+      document.getElementById('certName').innerText = playerName;
+      document.getElementById('finalStarCount').innerText = score;
+      document.getElementById('certMode').innerText = selectedMode === 'mc' ? 'Multiple Choice (Profi)' : 'Freitext-Challenge';
+      
+      const today = new Date();
+      document.getElementById('certDate').innerText = today.toLocaleDateString('de-DE');
+
+      const rankTitle = document.getElementById('rankTitle');
+      const rankDesc = document.getElementById('rankDescription');
+
+      if (score >= 16) {
+        rankTitle.innerText = "EU-Chefdiplomat/in 🌟🥇";
+        rankDesc.innerText = "Meisterhafte Leistung! Du beherrschst die Gründungsverträge, Institutionen und Mechanismen der EU so souverän wie eine echte Europaabgeordnete!";
+      } else if (score >= 12) {
+        rankTitle.innerText = "Europa-Experte/in 🥈";
+        rankDesc.innerText = "Hervorragendes Ergebnis! Du hast ein fundiertes Verständnis für Frieden, Gesetze, Binnenmarkt und Solidarität in Europa bewiesen.";
+      } else if (score >= 8) {
+        rankTitle.innerText = "Nachwuchs-Forscher/in 🥉";
+        rankDesc.innerText = "Solide Leistung! Lies dir das Fachlexikon noch einmal durch, um auch bei den Zuständigkeiten der fünf Organe die Höchstpunktzahl abzuräumen!";
+      } else {
+        rankTitle.innerText = "Europa-Entdecker/in";
+        rankDesc.innerText = "Ein mutiger Durchlauf! Nutze das integrierte Fachlexikon zum Nachschlagen und starte gleich eine neue Runde.";
+      }
+
+      playCheerFanfare();
+
+      try {
+        confetti({
+          particleCount: 95,
+          spread: 75,
+          origin: { y: 0.6 }
+        });
+      } catch (e) {}
+      lucide.createIcons();
+    }
+
+    function toggleLexicon(open) {
+      const modal = document.getElementById('lexiconModal');
+      if (open) {
+        modal.classList.remove('hidden');
+        initAudio();
+        playTone(550, 'sine', 0.08, 0);
+      } else {
+        modal.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      lucide.createIcons();
+    });
+  </script>
+</body>
+</html>
